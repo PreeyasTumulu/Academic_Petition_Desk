@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	classify(classify)
+	exam_deferral(exam_deferral)
+	credit_transfer(credit_transfer)
+	late_course_drop(late_course_drop)
+	critic(critic)
+	verdict(verdict)
+	human_review(human_review)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> classify;
+	classify -.-> credit_transfer;
+	classify -.-> exam_deferral;
+	classify -.-> late_course_drop;
+	credit_transfer --> critic;
+	critic --> verdict;
+	exam_deferral --> critic;
+	human_review -.-> credit_transfer;
+	human_review -.-> exam_deferral;
+	human_review -.-> finalize;
+	human_review -.-> late_course_drop;
+	late_course_drop --> critic;
+	verdict -.-> credit_transfer;
+	verdict -.-> exam_deferral;
+	verdict -.-> human_review;
+	verdict -.-> late_course_drop;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

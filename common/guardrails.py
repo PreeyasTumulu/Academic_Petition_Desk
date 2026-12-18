@@ -25,5 +25,5 @@ def check_draft(petition_type: str, citation: str, memo: str) -> list[str]:
     elif citation not in valid_ids:
         errors.append(f"{citation} does not belong to {petition_type}")
     elif citation not in memo:
-        errors.append(f"memo does not mention {citation}")
+        errors.append(f"the memo text must contain the exact string {citation}")
     return errors
