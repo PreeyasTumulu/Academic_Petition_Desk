@@ -1,0 +1,23 @@
+classify:
+  description: >
+    Classify this student petition into exactly one category.
+    Categories:
+    {categories}
+
+    Petition: {petition}
+  expected_output: The petition_type label.
+
+draft:
+  description: >
+    Rules for {category}:
+    {rules}
+
+    Petition: {petition}
+    {feedback}
+
+    Apply the rules strictly to the facts stated.
+    policy_citation: ONLY the single most decisive clause id, e.g. REG-XX-00, nothing else.
+    decision_memo: formal, under 80 words, and its first words must be 'Per ' + that same id + ':'.
+    recommended_action: 'approve' if eligible, 'reject' if any rule makes it ineligible,
+    'escalate' ONLY if a rule explicitly says escalation is mandatory.
+  expected_output: A recommended_action, a policy_citation and a decision_memo.

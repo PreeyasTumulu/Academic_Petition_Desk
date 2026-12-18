@@ -14,6 +14,7 @@ from langgraph.types import Command, interrupt
 from pydantic import BaseModel
 
 from common.guardrails import POLICY, check_draft, rules_for
+from common.review import ask_human
 from common.schemas import PetitionDecision, PetitionType
 
 MODEL = "qwen2.5:7b"
@@ -177,16 +178,6 @@ def run(pid: str, text: str, decide):
         if not st.next:
             return st.values
         inp = Command(resume=decide(st.tasks[0].interrupts[0].value))
-
-
-def ask_human(req: dict) -> dict:
-    print("\n--- HUMAN REVIEW ---\n", json.dumps(req, indent=2))
-    c = input("[a]pprove / [e]dit memo / [r]eject with feedback: ").strip().lower()
-    if c == "e":
-        return {"action": "edit", "edits": {"decision_memo": input("new memo: ")}}
-    if c == "r":
-        return {"action": "reject", "feedback": input("feedback: ")}
-    return {"action": "approve"}
 
 
 if __name__ == "__main__":
