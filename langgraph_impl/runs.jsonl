@@ -31,3 +31,10 @@
 {"ts": "18:55:55", "thread": "PET-2026-101-reject-path", "node": "__interrupt__", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
 {"ts": "18:55:55", "thread": "PET-2026-101-reject-path", "node": "human_review", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
 {"ts": "18:55:55", "thread": "PET-2026-101-reject-path", "node": "finalize", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
+{"ts": "19:19:36", "thread": "PET-2026-101", "node": "classify", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
+{"ts": "19:19:44", "thread": "PET-2026-101", "node": "exam_deferral", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
+{"ts": "19:19:47", "thread": "PET-2026-101", "node": "critic", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
+{"ts": "19:19:47", "thread": "PET-2026-101", "node": "verdict", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
+{"ts": "19:19:47", "thread": "PET-2026-101", "node": "__interrupt__", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
+{"ts": "19:19:47", "thread": "PET-2026-101", "node": "human_review", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
+{"ts": "19:19:47", "thread": "PET-2026-101", "node": "finalize", "tags": ["petition-triage", "langgraph"], "model": "qwen2.5:7b"}
