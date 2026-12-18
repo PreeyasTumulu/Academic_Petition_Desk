@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "policy_set": "Set A - Academic Petition Triage Desk",
+    "version": "1.0",
+    "max_decision_memo_words": 90,
+    "clause_id_pattern": "REG-(ED|CT|LD)-\\d{2}",
+    "required_output_fields": [
+      "petition_type",
+      "recommended_action",
+      "policy_citation",
+      "decision_memo"
+    ]
+  },
+  "categories": {
+    "exam_deferral": {
+      "description": "Requests to postpone a scheduled mid-term or end-term examination.",
+      "clauses": [
+        {
+          "id": "REG-ED-01",
+          "rule": "Medical emergencies require a registered physician's certificate submitted within 48 hours of the missed exam."
+        },
+        {
+          "id": "REG-ED-02",
+          "rule": "Immediate family bereavement or official university representation (hackathons, sports, cultural fests) qualifies with written Dean or Head of Student Affairs endorsement."
+        },
+        {
+          "id": "REG-ED-03",
+          "rule": "Personal travel convenience, family vacations, or unverified personal conflicts are ineligible for exam deferral."
+        },
+        {
+          "id": "REG-ED-04",
+          "rule": "A student may defer at most 2 examinations per semester; a third request requires mandatory Academic Council escalation."
+        }
+      ]
+    },
+    "credit_transfer": {
+      "description": "Requests to transfer academic credits earned from an external university or approved online platform.",
+      "clauses": [
+        {
+          "id": "REG-CT-01",
+          "rule": "External courses must be from an accredited university or approved platform (NPTEL, Coursera, edX) with at least 80% syllabus overlap."
+        },
+        {
+          "id": "REG-CT-02",
+          "rule": "A minimum earned grade equivalent of 'B' (70% or higher) is required; Pass/Fail or audit-only certificates are ineligible."
+        },
+        {
+          "id": "REG-CT-03",
+          "rule": "Students may transfer a maximum of 12 external credits across their entire undergraduate degree."
+        },
+        {
+          "id": "REG-CT-04",
+          "rule": "Core capstone projects and final-year dissertation courses cannot be substituted via external credit transfer."
+        }
+      ]
+    },
+    "late_course_drop": {
+      "description": "Requests to withdraw from a registered course after the standard Add/Drop deadline.",
+      "clauses": [
+        {
+          "id": "REG-LD-01",
+          "rule": "Drops requested between Week 4 and Week 8 record a 'W' (Withdrawn) grade on the transcript and require faculty advisor sign-off."
+        },
+        {
+          "id": "REG-LD-02",
+          "rule": "Drops after Week 8 are prohibited unless supported by documented severe medical or psychological hardship."
+        },
+        {
+          "id": "REG-LD-03",
+          "rule": "Dropping a course must not reduce a full-time student's active semester load below 12 credits without explicit Dean approval."
+        },
+        {
+          "id": "REG-LD-04",
+          "rule": "Students with an open academic integrity inquiry in the target course are barred from dropping it."
+        }
+      ]
+    }
+  },
+  "sample_petitions": [
+    {
+      "petition_id": "PET-2026-101",
+      "student_name": "Aarav Deshmukh",
+      "text": "I missed my CS302 End-Term exam yesterday due to acute viral fever and hospitalization. I have attached the stamped discharge summary from Apollo Clinic within 24 hours of the exam. This is my first deferral request this semester.",
+      "expected_category": "exam_deferral",
+      "expected_trigger": "Eligible under REG-ED-01 and REG-ED-04; clean recommendation for approval pending human sign-off."
+    },
+    {
+      "petition_id": "PET-2026-102",
+      "student_name": "Meera Nair",
+      "text": "I completed an online Deep Learning specialization on Coursera (90% syllabus overlap with AI401) and would like to transfer 3 credits. My certificate shows a 'Pass' completion status without a letter grade or percentage. I have transferred 6 credits previously.",
+      "expected_category": "credit_transfer",
+      "expected_trigger": "Ineligible under REG-CT-02 (Pass/Fail certificate not transferable) despite meeting REG-CT-01 and REG-CT-03."
+    },
+    {
+      "petition_id": "PET-2026-103",
+      "student_name": "Rohan Kulkarni",
+      "text": "We are currently in Week 9 of the semester and I want to drop MATH204 because I am struggling to balance it with my internship prep. Dropping this 4-credit course will bring my active semester load down from 14 credits to 10 credits. I have no academic integrity issues.",
+      "expected_category": "late_course_drop",
+      "expected_trigger": "Violates both REG-LD-02 (after Week 8 without medical hardship) and REG-LD-03 (drops load below 12 credits without Dean approval)."
+    }
+  ]
+}
