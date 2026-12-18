@@ -2,6 +2,7 @@
 import json
 import operator
 import sys
+import time
 from pathlib import Path
 from typing import Annotated, Literal, TypedDict
 
@@ -173,7 +174,8 @@ def run(pid: str, text: str, decide):
     while True:
         for u in app.stream(inp, cfg, stream_mode="updates"):
             with LOG.open("a", encoding="utf-8") as f:  # local telemetry
-                f.write(json.dumps({"thread": pid, "node": list(u)[0]}) + "\n")
+                f.write(json.dumps({"ts": time.strftime("%H:%M:%S"), "thread": pid, "node": list(u)[0],
+                                    "tags": cfg["tags"], "model": MODEL}) + "\n")
         st = app.get_state(cfg)
         if not st.next:
             return st.values
